@@ -25,8 +25,9 @@ def dump_memory(data):
         
 
 def store_memory(order):
+    check=order.lower()
     
-    if order.startswith("yaad rakho"):
+    if check.startswith("yaad rakho"):
         new_str=order[len("yaad rakho"):]
         if new_str.find(":")>new_str.find("=") or ":" not in new_str:
             new_str="general:"+new_str
@@ -58,7 +59,7 @@ def store_memory(order):
                 dump_memory(data)
                 return("kaam hoo gaya sir!!!")
 
-    elif order.startswith("kya yaad hai"):
+    elif check.startswith("kya yaad hai"):
         file_data=load_memeory()
         if file_data is None:
             return("file kharab hai nhi padh sakta")
@@ -73,11 +74,15 @@ def store_memory(order):
 if __name__=="__main__":
     print("nova is awake")
     while True:
-        order=input().strip()
-        if order=="kaam close":
-            print("nova is diactivate")
+        try:
+            order=input().strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nnova is deactivated")
             break
 
-        else:
-            print(store_memory(order))
+        if order.lower()=="kaam close":
+            print("nova is deactivated")
+            break
+
+        print(store_memory(order))
     
