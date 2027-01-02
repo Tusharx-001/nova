@@ -113,8 +113,8 @@ def app_run(path):
 def permission(question):
     print(question)
     allow=input("enter (y/n)")
-    logger.warning(f"{question} permission granted")
     if allow.strip().lower() in ("y","yes","haan"):
+        logger.warning(f"{question} permission granted")
         return "y"
     else:
         return "n"

@@ -26,6 +26,7 @@ def dump_memory(data):
     with open(temp_path,"w") as f:
         json.dump(data,f,indent=2)
     temp_path.replace(memory_path)
+    logger.warning("memory was updated")
         
 
 def store_memory(order):

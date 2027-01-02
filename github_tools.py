@@ -33,9 +33,9 @@ def git_push(command):
     print("should i commit and push?(y/n)")
     user_confirm = input().strip()
     if user_confirm.lower() not in ("y", "yes", "haan"):
-        logger.warning("permission granted to push")
         return "ok sir,push nhi kiya"
 
+    logger.warning("permission granted to push")
     name = input("commit message: ").strip()
     if not name:
         return "message khali hai, push cancel"
