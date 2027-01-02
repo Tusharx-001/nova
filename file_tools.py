@@ -187,3 +187,24 @@ if __name__ == "__main__":
     print("nova is awake")
     command=input()
     print(open_command(command))
+
+                            
+
+                
+
+        
+
+
+
+        
+
+        
+
+    
+        
+
+        
+
+
+
+
