@@ -1,4 +1,5 @@
 memory.json
 temprory.json
+nova.log
 .venv/
 __pycache__/
