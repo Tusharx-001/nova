@@ -1,6 +1,9 @@
 from pathlib import Path
 import os
 import memory
+import logging
+
+logger=logging.getLogger(__name__)
 
 # search wale 5 folder
 home_folder = Path.home()
@@ -99,15 +102,18 @@ def app_run(path):
     try:
         print("file khol raha hu")
         os.startfile(path)
+        logger.info(f"{path.stem} was opeaned")
         opeaned=True
     except OSError as e:
         print(f"file nhi khol paya{e}")
+        logger.error(e)
     return opeaned
 
 #permission
 def permission(question):
     print(question)
     allow=input("enter (y/n)")
+    logger.warning(f"{question} permission granted")
     if allow.strip().lower() in ("y","yes","haan"):
         return "y"
     else:
@@ -138,6 +144,7 @@ def path_confirm(command):
 def save_path(file_name,path):
     data=memory.load_memeory()
     if data is not None:
+        logger.warning("memory was updated")
         path_store = f"yaad rakho paths:{file_name.lower()}={str(path)}"
         return memory.store_memory(path_store)
 

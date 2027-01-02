@@ -2,8 +2,18 @@ from pathlib import Path
 import memory
 import file_tools
 import github_tools
+import logging
+
+logging.basicConfig(
+    filename="nova.log",
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+)
+
+logger=logging.getLogger(__name__)
 
 def main():
+    logger.info("Nova is awake")
     return f"Nova is awake"
 
 # memory ka path return karta hai
@@ -22,6 +32,7 @@ if __name__=="__main__":
             command=input().strip()
             if command.lower()=="kaam close":
                 print("nova is deactivate")
+                logger.warning("nova is deactivated")
                 break
 
             if command.lower().startswith("open "):
@@ -33,7 +44,7 @@ if __name__=="__main__":
                 print(info_save)
 
             elif command.lower()=="git status":
-                print(github_tools.git_run(github_tools.git_commands["status"]))
+                print(github_tools.git_run(github_tools.git_commands["status"])[1])
 
             elif command.lower()=="git push":
                 print(github_tools.git_push(command))
@@ -42,8 +53,10 @@ if __name__=="__main__":
                 print("samajh nhi aya")
 
         except (KeyboardInterrupt,EOFError) as e:
+            logger.error("nova closed error occured",e)
             print("nova is deactivated",e)
             break
+        
 
 
             

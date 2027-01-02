@@ -1,5 +1,8 @@
 from pathlib import Path
 import subprocess
+import logging
+
+logger=logging.getLogger(__name__)
 
 repo_folder = Path(__file__).parent
 
@@ -13,6 +16,7 @@ git_commands = {
 def git_run(command):
     process = subprocess.run(command, cwd=repo_folder, capture_output=True, text=True)
     if process.returncode == 0:
+        logger.info(f"{command} run successfully")
         return (True, process.stdout)
     else:
         return (False, process.stderr or process.stdout)
@@ -29,6 +33,7 @@ def git_push(command):
     print("should i commit and push?(y/n)")
     user_confirm = input().strip()
     if user_confirm.lower() not in ("y", "yes", "haan"):
+        logger.warning("permission granted to push")
         return "ok sir,push nhi kiya"
 
     name = input("commit message: ").strip()
@@ -46,6 +51,7 @@ def git_push(command):
     push = git_run(git_commands["push"])
     if push[0] is False:
         return push[1]
+    logger.info("git push was successfull")
 
     return "push ho gaya sir"
         

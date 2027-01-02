@@ -1,5 +1,8 @@
 import json
 from pathlib import Path 
+import logging
+
+logger=logging.getLogger(__name__)
 memory_path=Path(__file__).parent/"memory.json"
 temp_path=Path(__file__).parent/"temprory.json"
 
@@ -11,8 +14,9 @@ def load_memeory():
                     print("file khali hai")
                     return {}
             return json.loads(content)
-    except FileNotFoundError:
-        print("file nhi mili")
+    except FileNotFoundError as e:
+        print("file nhi mili",e)
+        logger.error(e)
         return {}
     except ValueError:
         print("file kharab hai")
@@ -50,6 +54,7 @@ def store_memory(order):
             if catagory in data:
                 data[catagory][key]=value
                 dump_memory(data)
+                logger.info("memory updated")
                 return("kaam hoo gaya sir!!!")
                 
             else:
@@ -57,6 +62,7 @@ def store_memory(order):
                 sub_dic[key]=value
                 data[catagory]=sub_dic
                 dump_memory(data)
+                logger.info("memory updated")
                 return("kaam hoo gaya sir!!!")
 
     elif check.startswith("kya yaad hai"):
