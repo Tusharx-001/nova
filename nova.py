@@ -32,6 +32,9 @@ if __name__=="__main__":
                 info_save=memory.store_memory(command)
                 print(info_save)
 
+            elif command.lower()=="git status":
+                print(github_tools.git_run(github_tools.git_commands["status"]))
+
             elif command.lower()=="git push":
                 print(github_tools.git_push(command))
 
